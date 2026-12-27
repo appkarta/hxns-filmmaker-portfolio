@@ -3,7 +3,7 @@ import { fontClasses, securityMeta } from "@/lib/document";
 import { localeHref } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "404 — HXNS®",
+  title: "404 | HXNS",
   robots: { index: false },
 };
 
@@ -14,11 +14,9 @@ export default function GlobalNotFound() {
       <head>{securityMeta}</head>
       <body>
         <main className="nf-page">
-          <p className="mono dim">
-            Error 404 — Fotograma no encontrado · <span lang="en">Frame not found</span>
-          </p>
+          <p className="dim">Error 404</p>
           <h1 className="nf-code">
-            4<span className="serif">0</span>4
+            404
           </h1>
           <p className="nf-text">
             Este plano no llegó al montaje final.
@@ -28,14 +26,13 @@ export default function GlobalNotFound() {
             </span>
           </p>
           <div className="nf-links">
-            <a href={localeHref("es")} className="btn btn--solid">
+            <a href={localeHref("es")} className="btn btn--blue">
               Volver al inicio
             </a>
             <a href={localeHref("en")} className="btn" lang="en">
               Back to the reel
             </a>
           </div>
-          <div className="grain" aria-hidden="true" />
         </main>
       </body>
     </html>

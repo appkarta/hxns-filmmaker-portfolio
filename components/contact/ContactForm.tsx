@@ -28,7 +28,7 @@ declare global {
  * Project inquiry form. Sends JSON to the Resend worker configured in
  * site.contact.formEndpoint (see worker/README.md). No keys live in the browser.
  */
-export default function ContactForm({ locale }: { locale: Locale }) {
+export default function ContactForm({ locale, initialType = 0 }: { locale: Locale; initialType?: number }) {
   const f = ui[locale].form;
   const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || site.contact.formEndpoint;
   const [status, setStatus] = useState<Status>("idle");
@@ -198,7 +198,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
         <label className={styles.field} htmlFor="cf-type">
           <span className={`mono ${styles.label}`}>{f.type}</span>
-          <select id="cf-type" name="type" defaultValue={f.types[0]}>
+          <select id="cf-type" name="type" defaultValue={f.types[initialType]}>
             {f.types.map((o) => (
               <option key={o}>{o}</option>
             ))}
@@ -235,7 +235,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
       {TURNSTILE_KEY && endpoint && <div ref={captchaEl} className={styles.captcha} />}
 
       <div className={styles.foot}>
-        <button type="submit" className="btn btn--solid" disabled={!endpoint || status === "sending"} aria-disabled={!endpoint || undefined}>
+        <button type="submit" className="btn btn--dark" disabled={!endpoint || status === "sending"} aria-disabled={!endpoint || undefined}>
           {status === "sending" ? f.sending : f.send}
           {status === "sending" ? <span className={styles.spin} aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}
         </button>

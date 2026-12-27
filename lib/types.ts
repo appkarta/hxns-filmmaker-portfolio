@@ -38,6 +38,9 @@ export type Project = {
   preview?: string;
   /** Defaults: 9:16 for vertical work, 16:9 for everything else */
   aspect?: Aspect;
+  /** Date it went online (YYYY-MM-DD) and length ("PT1M17S" = 1 min 17 s): Google needs them to list videos */
+  published?: string;
+  duration?: string;
   /** Featured projects are shown first inside their category */
   featured?: boolean;
   /** Description of the cover image for screen readers and search engines */
@@ -45,10 +48,23 @@ export type Project = {
 };
 
 export type Service = {
+  id: string;
+  /** Last part of the page address in each language. Changing it breaks links already indexed by Google. */
+  slug: L;
   title: L;
+  /** One sentence for the list on the home page */
   description: L;
-  /** Small technical note shown as a graphic detail */
-  detail: L;
-  glyph: "frame" | "timeline" | "brand" | "vertical" | "wave" | "wheel" | "poster" | "type" | "camera";
-  image: string;
+  /** Title and summary shown in Google */
+  seoTitle: L;
+  seoDescription: L;
+  h1: L;
+  lead: L;
+  includes: { title: L; text: L }[];
+  faqs: { q: L; a: L }[];
+  /** Project ids shown as examples */
+  projects: string[];
+  /** Every project of these categories is shown as an example too */
+  categories: WorkCategory[];
+  /** Position in ui.form.types preselected in the contact form */
+  formType: number;
 };

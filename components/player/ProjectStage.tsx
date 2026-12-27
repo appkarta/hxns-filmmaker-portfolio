@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Project } from "@/lib/types";
-import { asset, pad2, ratio } from "@/lib/asset";
+import { asset, ratio } from "@/lib/asset";
 import { tr, ui, type Locale } from "@/lib/i18n";
 import { aspectOf, parseMedia } from "@/lib/projects";
 import VideoPlayer from "./VideoPlayer";
@@ -73,7 +73,7 @@ function Gallery({
   return (
     <figure className={styles.gallery} aria-roledescription="carousel" aria-label={title}>
       <div className={styles.galleryImg} key={images[index]}>
-        <Image src={asset(images[index])} alt={alts[index] ?? alts[0]} fill sizes="(max-width: 760px) 100vw, 70vw" className={styles.galleryPic} priority />
+        <Image src={asset(images[index])} alt={alts[index] ?? alts[0]} fill sizes="(max-width: 760px) 100vw, 70vw" className={styles.galleryPic} preload />
       </div>
       {total > 1 && (
         <>
@@ -85,7 +85,7 @@ function Gallery({
           </button>
           <figcaption className={`${styles.galleryCap} mono`} aria-live="polite">
             <span>
-              {t.piece} {pad2(index + 1)} / {pad2(total)}
+              {t.piece} {index + 1} / {total}
             </span>
           </figcaption>
         </>

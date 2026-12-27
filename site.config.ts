@@ -1,14 +1,13 @@
 /**
  * ─────────────────────────────────────────────────────────────────────────────
  *  HXNS — central site configuration
- *  Copy for the hero, About, services and contact, plus contact details.
- *  Projects live in data/projects.ts.
+ *  Copy for the hero, About and contact, plus contact details.
+ *  Projects live in data/projects.ts, services in data/services.ts.
  *  Text is written per language: { es: "Español", en: "English" }
  *  Spanish lives at /   ·   English lives at /en/
  *  Anything marked  TODO  is waiting for your real information.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import type { Service } from "@/lib/types";
 
 export const person = {
   name: "York Hans",
@@ -25,52 +24,32 @@ export const site = {
   /** Public URL of the deployed site (used for SEO, sitemap and Open Graph) */
   url: "https://hxnss.co",
   title: {
-    es: "York Hans | Filmmaker y editor de video en Barranquilla — HXNS",
-    en: "York Hans | Filmmaker & Video Editor in Barranquilla — HXNS",
+    es: "Filmmaker y editor de video en Barranquilla | York Hans, HXNS",
+    en: "Filmmaker & Video Editor in Barranquilla | York Hans, HXNS",
   },
   description: {
-    es: "York Hans es filmmaker y editor de video en Barranquilla. Portafolio de HXNS: reels y contenido para redes, videos para marcas y empresas, y fotografía de artistas y eventos.",
-    en: "York Hans is a filmmaker and video editor in Barranquilla, Colombia. The HXNS portfolio: reels and social content, videos for brands and companies, and artist and event photography.",
+    es: "Filmmaker en Barranquilla: videos para empresas y marcas, reels para redes, edición de video y fotografía de conciertos y eventos. Mira el trabajo de York Hans y cuéntame tu proyecto.",
+    en: "Filmmaker in Barranquilla, Colombia: videos for companies and brands, reels, video editing, and concert and event photography. See York Hans's work and tell me about your project.",
   },
 
+  /** Google Search Console: paste the code of the "HTML tag" method here to verify the site. Empty = not shown. */
+  googleVerification: "",
+
   hero: {
-    /** The one H1 of the page */
-    h1: {
-      es: "York Hans — Filmmaker y editor de video en Barranquilla",
-      en: "York Hans — Filmmaker & video editor in Barranquilla",
-    },
+    /** The one H1 of the home page */
+    h1: { es: "Filmmaker y editor de video en Barranquilla", en: "Filmmaker and video editor in Barranquilla" },
     headline: { es: ["Cada fotograma", "tiene algo que decir."], en: ["Every frame has", "something to say."] },
-    roles: { es: "Filmmaker · Editor de video · Creativo visual", en: "Filmmaker · Video Editor · Visual Creative" },
-    primaryCta: { es: "Explora mi trabajo", en: "Explore my work" },
-    secondaryCta: { es: "Conóceme", en: "Get to know me" },
-    /**
-     * Photos that crossfade in the hero (vertical screen on desktop, full-bleed on phones).
-     * The first one loads first and stays put with reduced motion. ambient = blurred backdrop.
-     */
+    primaryCta: { es: "Cuéntame tu proyecto", en: "Tell me about your project" },
+    secondaryCta: { es: "Ver mi trabajo", en: "See my work" },
+    /** Full-screen photos. The first one loads first. focus = the part of the photo that must stay visible. */
     slides: [
-      {
-        src: "/images/projects/events/en-vivo-haffit.webp",
-        ambient: "/images/hero/ambient-haffit.webp",
-        label: { es: "En vivo — Haffit", en: "Live — Haffit" },
-      },
-      {
-        src: "/images/projects/events/en-vivo-el-vega.webp",
-        ambient: "/images/hero/ambient-el-vega.webp",
-        label: { es: "En vivo — El Vega", en: "Live — El Vega" },
-      },
-      {
-        src: "/images/projects/events/dj-en-cabina.webp",
-        ambient: "/images/hero/ambient-dj.webp",
-        label: { es: "DJ en cabina", en: "DJ in the booth" },
-      },
-      {
-        src: "/images/projects/events/en-vivo-el-vega-02.webp",
-        ambient: "/images/hero/ambient-el-vega-02.webp",
-        label: { es: "En vivo — El Vega", en: "Live — El Vega" },
-      },
+      { src: "/images/projects/events/en-vivo-el-vega.webp", focus: "50% 60%", label: { es: "El Vega, en vivo", en: "El Vega, live" } },
+      { src: "/images/projects/events/en-vivo-haffit.webp", focus: "50% 36%", label: { es: "Haffit, en vivo", en: "Haffit, live" } },
+      { src: "/images/projects/events/dj-en-cabina.webp", focus: "50% 30%", label: { es: "DJ en cabina", en: "DJ in the booth" } },
+      { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 42%", label: { es: "El Vega, en vivo", en: "El Vega, live" } },
     ],
     /** Seconds each photo stays on screen */
-    slideSeconds: 5,
+    slideSeconds: 6,
   },
 
   /** Availability badge (hero, mobile menu and contact). Set `open: false` to hide it. */
@@ -114,10 +93,6 @@ export const site = {
         en: "HXNS is how I bring that process together. I work from Barranquilla, Colombia.",
       },
     ],
-    focus: {
-      es: "Filmmaking · Edición de video · Fotografía · Contenido visual",
-      en: "Filmmaking · Video editing · Photography · Visual content",
-    },
   },
 
   servicesLead: {
@@ -138,6 +113,8 @@ export const site = {
     formEndpoint: "https://hxns-contact.hxnss-info.workers.dev",
     // TODO: fill in your real details. Empty values are hidden on the site.
     email: "",
+    /** Digits only, with country code, e.g. "573001234567". Adds WhatsApp buttons across the site. */
+    whatsapp: "",
     instagram: "", // e.g. "https://www.instagram.com/yourhandle"
     tiktok: "", // e.g. "https://www.tiktok.com/@yourhandle"
     vimeo: "", // e.g. "https://vimeo.com/yourhandle"
@@ -146,63 +123,8 @@ export const site = {
 
   nav: [
     { label: { es: "Trabajo", en: "Work" }, href: "#work" },
+    { label: { es: "Servicios", en: "Services" }, href: "#services" },
     { label: { es: "Sobre mí", en: "About" }, href: "#about" },
     { label: { es: "Contacto", en: "Contact" }, href: "#contact" },
   ],
 };
-
-/* ─────────────────────────────────────────────────────────────────────────────
- *  SERVICES (shown inside About)
- * ──────────────────────────────────────────────────────────────────────────── */
-export const services: Service[] = [
-  {
-    title: { es: "Filmmaking y videografía", en: "Filmmaking & videography" },
-    description: {
-      es: "Rodaje para marcas, empresas y proyectos personales: encuadre, luz y movimiento al servicio de la historia.",
-      en: "Shooting for brands, companies and personal projects: framing, light and movement in service of the story.",
-    },
-    detail: { es: "Encuadre / Luz / Movimiento", en: "Frame / Light / Movement" },
-    glyph: "frame",
-    image: "/images/projects/brands/axia-odontologia.webp",
-  },
-  {
-    title: { es: "Edición de video y postproducción", en: "Video editing & post-production" },
-    description: {
-      es: "Estructura, ritmo, sonido y color. Del material en bruto a una pieza que se sostiene de principio a fin.",
-      en: "Structure, pacing, sound and color. From raw footage to a piece that holds from start to finish.",
-    },
-    detail: { es: "Corte / Ritmo / Color", en: "Cut / Pace / Color" },
-    glyph: "timeline",
-    image: "/images/projects/events/dj-en-cabina.webp",
-  },
-  {
-    title: { es: "Reels y contenido para redes", en: "Reels & social media content" },
-    description: {
-      es: "Videos verticales para Instagram, TikTok y Shorts, hechos para marcas y negocios que quieren comunicar con su propio estilo.",
-      en: "Vertical videos for Instagram, TikTok and Shorts, made for brands and businesses that want to speak in their own style.",
-    },
-    detail: { es: "9:16 / Gancho / Ritmo", en: "9:16 / Hook / Pace" },
-    glyph: "vertical",
-    image: "/images/projects/events/en-vivo-haffit.webp",
-  },
-  {
-    title: { es: "Videos para empresas y marcas", en: "Videos for companies & brands" },
-    description: {
-      es: "Contenido de marca, videos comerciales y corporativos que presentan un negocio con claridad y personalidad.",
-      en: "Brand content, commercial and corporate videos that present a business with clarity and personality.",
-    },
-    detail: { es: "Marca / Comercial / Corporativo", en: "Brand / Commercial / Corporate" },
-    glyph: "brand",
-    image: "/images/projects/brands/axia-odontologia.webp",
-  },
-  {
-    title: { es: "Fotografía", en: "Photography" },
-    description: {
-      es: "Retrato y fotografía para contenido visual de marcas, artistas y proyectos.",
-      en: "Portrait and photography for the visual content of brands, artists and projects.",
-    },
-    detail: { es: "Retrato / Contenido / Editorial", en: "Portrait / Content / Editorial" },
-    glyph: "camera",
-    image: "/images/projects/events/en-vivo-el-vega.webp",
-  },
-];

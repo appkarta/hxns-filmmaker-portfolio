@@ -1,16 +1,36 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { orderedProjects as projects } from "@/lib/projects";
+import { prefersReducedMotion } from "@/lib/scroll";
 import type { Locale } from "@/lib/i18n";
 import PlayerModal from "./PlayerModal";
 
-type PlayerCtx = { open: (slug: string) => void };
+type Open = (slug: string) => void;
 
-const Ctx = createContext<PlayerCtx>({ open: () => {} });
+/** null on pages without a player: there, cards are normal links to the project's page. */
+const Ctx = createContext<Open | null>(null);
 export const usePlayer = () => useContext(Ctx);
 
 const HASH = "#work/";
+
+const frameOf = (id: string) => document.querySelector<HTMLElement>(`#work [data-card="${CSS.escape(id)}"] .frame`);
+
+/** The cover grows into the player and shrinks back to its place (the player's screen is named "shot" in CSS). */
+function morph(from: HTMLElement | null, to: HTMLElement | null, change: () => void) {
+  if (!document.startViewTransition || prefersReducedMotion()) return change();
+  if (from) from.style.viewTransitionName = "shot";
+  document
+    .startViewTransition(() => {
+      if (from) from.style.viewTransitionName = "";
+      flushSync(change);
+      if (to && to.offsetParent) to.style.viewTransitionName = "shot";
+    })
+    .finished.finally(() => {
+      if (to) to.style.viewTransitionName = "";
+    });
+}
 
 /** Holds which project is open and keeps it in the URL (#work/<slug>) so it can be shared. */
 export default function PlayerProvider({ children, locale }: { children: React.ReactNode; locale: Locale }) {
@@ -44,7 +64,7 @@ export default function PlayerProvider({ children, locale }: { children: React.R
     opener.current = document.activeElement as HTMLElement | null;
     history.pushState({ hxnsPlayer: true }, "", `${HASH}${slug}`);
     pushed.current = true;
-    setIndex(i);
+    morph(frameOf(slug), null, () => setIndex(i));
   }, []);
 
   const go = useCallback((dir: 1 | -1) => {
@@ -57,20 +77,19 @@ export default function PlayerProvider({ children, locale }: { children: React.R
   }, []);
 
   const close = useCallback(() => {
+    const id = decodeURIComponent(window.location.hash).slice(HASH.length);
+    morph(null, frameOf(id), () => setIndex(null));
     if (pushed.current && history.state?.hxnsPlayer) {
       pushed.current = false;
       history.back(); // popstate clears the index
     } else {
       history.replaceState(null, "", window.location.pathname + window.location.search + "#work");
     }
-    setIndex(null);
     requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   }, []);
 
-  const value = useMemo(() => ({ open }), [open]);
-
   return (
-    <Ctx.Provider value={value}>
+    <Ctx.Provider value={open}>
       {children}
       {index !== null && (
         <PlayerModal

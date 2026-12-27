@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
-import { asset, timecode } from "@/lib/asset";
+import { asset, clock } from "@/lib/asset";
 import { ui, type Locale } from "@/lib/i18n";
 import styles from "./Player.module.css";
 
@@ -183,7 +183,7 @@ export default function VideoPlayer({ src, poster, title, locale }: Props) {
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </button>
         <span className={`${styles.tc} mono`} aria-hidden="true">
-          {timecode(time)}
+          {clock(time)}
         </span>
         <div className={styles.scrub} style={{ "--p": `${progress}%`, "--b": `${buffered}%` } as React.CSSProperties}>
           <input
@@ -198,7 +198,7 @@ export default function VideoPlayer({ src, poster, title, locale }: Props) {
           />
         </div>
         <span className={`${styles.tc} ${styles.tcDim} mono`} aria-hidden="true">
-          {timecode(duration)}
+          {clock(duration)}
         </span>
         <button
           type="button"

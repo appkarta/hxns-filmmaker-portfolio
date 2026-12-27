@@ -1,115 +1,67 @@
 import { ArrowUpRight } from "lucide-react";
+import { services } from "@/data/services";
 import { person, site } from "@/site.config";
+import { homeHref, serviceRoute, withBase } from "@/lib/routes";
+import { whatsappHref } from "@/lib/contact";
 import { tr, ui, type Locale } from "@/lib/i18n";
-import LanguageSwitch from "./LanguageSwitch";
 import ContactForm from "./contact/ContactForm";
 import Year from "./Year";
-import styles from "./Contact.module.css";
 
-export default function Contact({ locale }: { locale: Locale }) {
+export default function Contact({ locale, formType }: { locale: Locale; formType?: number }) {
   const t = ui[locale];
   const { contact } = site;
+  const wa = whatsappHref(locale);
   const channels = [
-    { label: "Email", value: contact.email, href: contact.email ? `mailto:${contact.email}` : "" },
-    { label: "Instagram", value: contact.instagram && handle(contact.instagram), href: contact.instagram },
-    { label: "Vimeo", value: contact.vimeo && handle(contact.vimeo), href: contact.vimeo },
-    { label: "YouTube", value: contact.youtube && handle(contact.youtube), href: contact.youtube },
-    { label: "TikTok", value: contact.tiktok && handle(contact.tiktok), href: contact.tiktok },
-  ];
-  const configured = channels.filter((c) => c.href);
+    { label: contact.email, href: contact.email && `mailto:${contact.email}` },
+    { label: "Instagram", href: contact.instagram },
+    { label: "TikTok", href: contact.tiktok },
+    { label: "Vimeo", href: contact.vimeo },
+    { label: "YouTube", href: contact.youtube },
+  ].filter((c) => c.href);
 
   return (
-    <>
-      <section id="contact" className={styles.section} aria-labelledby="contact-title">
-        <div className={styles.glow} aria-hidden="true" />
-        <div className={`container ${styles.inner}`}>
-          <p className="section-label mono" data-reveal="fade">
-            {t.contactLabel}
-          </p>
-
-          <h2 id="contact-title" className={styles.headline}>
-            {tr(contact.headline, locale).map((line, i) => (
-              <span key={line} className={i === 1 ? styles.indent : undefined} data-reveal="lines">
-                {i === 1 ? (
-                  <>
-                    <span className="serif">{line.split(" ")[0]}</span> {line.split(" ").slice(1).join(" ")}
-                  </>
-                ) : (
-                  line
-                )}
-                {i === 0 && " "}
-              </span>
-            ))}
+    <div className="end" data-grow="">
+      <section id="contact" className="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title" data-r="">
+            {tr(contact.headline, locale).join(" ")}
           </h2>
-
-          <div className={styles.row}>
-            <div className={styles.cta} data-reveal="stagger">
-              <p className={styles.text}>{tr(contact.text, locale)}</p>
-              {site.availability.open && (
-                <p className={`mono ${styles.avail}`}>
-                  <span className="dot" aria-hidden="true" /> {tr(site.availability.label, locale)}
-                </p>
-              )}
-              {configured.length > 0 && (
-                <ul className={styles.channels}>
-                  {configured.map((c) => (
-                    <li key={c.label}>
-                      <a
-                        href={c.href}
-                        className={styles.channel}
-                        {...(c.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                      >
-                        <span className="mono dim">{c.label}</span>
-                        <span className={styles.value}>{c.value}</span>
-                        <ArrowUpRight aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className={styles.formCol} data-reveal="fade">
-              <ContactForm locale={locale} />
-            </div>
-          </div>
+          <p className="contact-text">
+            {tr(contact.text, locale)}
+            {site.availability.open && ` ${tr(site.availability.label, locale)}.`}
+          </p>
+          {wa && (
+            <a href={wa} className="btn btn--white" target="_blank" rel="noopener noreferrer">
+              {t.whatsapp} <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
+          {channels.length > 0 && (
+            <ul className="channels">
+              {channels.map((c) => (
+                <li key={c.href}>
+                  <a href={c.href} {...(c.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "me noopener noreferrer" })}>
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+        <ContactForm locale={locale} initialType={formType} />
       </section>
-
-      <footer className={styles.footer}>
-        <div className={`container ${styles.footInner}`}>
-          <a href="#top" className={styles.footMark} aria-label={`${site.name} — ${t.backToTop}`}>
-            HXNS<sup>®</sup>
-          </a>
-          <nav aria-label={t.footerNav} className={styles.footNav}>
-            {site.nav.map((n) => (
-              <a key={n.href} href={n.href} className="mono">
-                {tr(n.label, locale)}
-              </a>
-            ))}
-          </nav>
-          <div className={`${styles.footMeta} mono dim`}>
-            <span>
-              © <Year /> {site.name}. {tr(site.concept, locale)}.
-            </span>
-            <span>
-              {person.name} · {person.city}, {tr(person.country, locale)}
-            </span>
-            <LanguageSwitch locale={locale} className={styles.footLang} />
-            <a href="#top">{t.backToTopLink}</a>
-          </div>
-        </div>
+      <footer className="foot">
+        <nav aria-label={t.footerNav}>
+          {services.map((s) => (
+            <a key={s.id} href={withBase(serviceRoute(s, locale))}>
+              {tr(s.title, locale)}
+            </a>
+          ))}
+        </nav>
+        <p>
+          © <Year /> {site.name}, {person.name}. {person.city}, {tr(person.country, locale)}.
+        </p>
+        <a href={homeHref(locale, "#top")}>{t.backToTop}</a>
       </footer>
-    </>
+    </div>
   );
-}
-
-function handle(url: string) {
-  try {
-    const u = new URL(url);
-    const path = u.pathname.replace(/\/$/, "");
-    return path ? path.slice(1).replace(/^@?/, "@") : u.hostname;
-  } catch {
-    return url;
-  }
 }

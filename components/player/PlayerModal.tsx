@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Project } from "@/lib/types";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
-import { pad2 } from "@/lib/asset";
 import { tr, ui, workCategories, type Locale } from "@/lib/i18n";
 import { aspectOf } from "@/lib/projects";
 import ProjectStage from "./ProjectStage";
@@ -89,10 +88,10 @@ export default function PlayerModal({ locale, project, index, total, prev, next,
 
       <div className={styles.bar}>
         <span className="mono dim">
-          {t.selectedWorks} — <span className={styles.white}>{pad2(index + 1)}</span> / {pad2(total)}
+          {index + 1} / {total}
         </span>
         <button ref={closeBtn} type="button" className={`${styles.close} mono`} onClick={onClose}>
-          {t.close} <span className="dim">(Esc)</span>
+          {t.close}
           <X aria-hidden="true" />
         </button>
       </div>
