@@ -25,7 +25,7 @@ export const projects: Project[] = [
     title: "Axia Odontología",
     category: "brands",
     client: "Axia Odontología",
-    tag: "Brand Content / Social Media",
+    tag: { es: "Video de marca para redes", en: "Brand video for social media" },
     // TODO: add the year, your role and a short description when you want them shown
     // year: "2026",
     // role: { es: "Rodaje y edición", en: "Shooting & edit" },
@@ -41,6 +41,8 @@ export const projects: Project[] = [
     media: "/videos/brands/axia-odontologia.mp4",
     thumbnail: "/images/projects/brands/axia-odontologia.webp",
     preview: "/videos/brands/axia-odontologia-preview.mp4",
+    published: "2026-11-03",
+    duration: "PT1M17S",
     aspect: "9:16",
     featured: true,
     alt: {

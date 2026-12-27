@@ -16,8 +16,8 @@ export default function OldSpanishHome() {
       <meta httpEquiv="refresh" content={`0; url=${target}`} />
       <LegacyRedirect to={target} />
       <main className="nf-page">
-        <p className="mono dim">HXNS</p>
-        <a href={target} className="btn btn--solid">
+        <p className="dim">HXNS</p>
+        <a href={target} className="btn btn--blue">
           Ir a hxnss.co
         </a>
       </main>

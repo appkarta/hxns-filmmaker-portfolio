@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist } from "next/font/google";
 import { person, site } from "@/site.config";
-import { htmlLang, localeRoute, locales, ogLocale, tr, type Locale } from "./i18n";
+import { hrefLang, htmlLang, localeRoute, locales, ogLocale, tr, type Locale } from "./i18n";
+import { projectRoute, routesFor, serviceRoute } from "./routes";
+import type { Project, Service } from "./types";
 import "@/app/globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-export const fontClasses = `${geist.variable} ${geistMono.variable} ${instrument.variable}`;
+export const fontClasses = geist.variable;
 
 /**
  * Content-Security-Policy for the static site (GitHub Pages can't send headers, so it's a <meta>).
@@ -63,7 +56,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
 }
 
 export const viewport: Viewport = {
-  themeColor: "#080A0D",
+  themeColor: "#07090D",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -71,11 +64,20 @@ export const viewport: Viewport = {
 
 const abs = (route: string) => `${site.url}${route}`;
 
-export function buildMetadata(locale: Locale): Metadata {
-  const title = tr(site.title, locale);
-  const description = tr(site.description, locale);
-  const url = abs(localeRoute(locale));
-  const image = abs("/og-image.png");
+type PageInfo = {
+  title: string;
+  description: string;
+  /** This page's address in each language */
+  routes: Record<Locale, string>;
+  /** Image shown when the link is shared; the general one when left out */
+  image?: { src: string; alt: string };
+};
+
+function pageMetadata(locale: Locale, { title, description, routes, image }: PageInfo): Metadata {
+  const url = abs(routes[locale]);
+  const images = image
+    ? [{ url: abs(image.src), alt: image.alt }]
+    : [{ url: abs("/og-image.png"), width: 1200, height: 630, alt: `HXNS, ${person.name}` }];
   return {
     metadataBase: new URL(`${site.url}/`),
     title,
@@ -86,8 +88,8 @@ export function buildMetadata(locale: Locale): Metadata {
     alternates: {
       canonical: url,
       languages: {
-        ...Object.fromEntries(locales.map((l) => [htmlLang[l], abs(localeRoute(l))])),
-        "x-default": abs("/"),
+        ...Object.fromEntries(locales.map((l) => [hrefLang[l], abs(routes[l])])),
+        "x-default": abs(routes.es),
       },
     },
     openGraph: {
@@ -98,11 +100,33 @@ export function buildMetadata(locale: Locale): Metadata {
       description,
       locale: ogLocale[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
-      images: [{ url: image, width: 1200, height: 630, alt: `HXNS — ${person.name}` }],
+      images,
     },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-    robots: { index: true, follow: true },
+    twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
+    // Let Google show large photo and video previews
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     referrer: "strict-origin-when-cross-origin",
     formatDetection: { telephone: false, email: false, address: false },
+    ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
   };
+}
+
+export const buildMetadata = (locale: Locale) =>
+  pageMetadata(locale, { title: tr(site.title, locale), description: tr(site.description, locale), routes: routesFor(localeRoute) });
+
+export const serviceMetadata = (s: Service, locale: Locale) =>
+  pageMetadata(locale, {
+    title: tr(s.seoTitle, locale),
+    description: tr(s.seoDescription, locale),
+    routes: routesFor((l) => serviceRoute(s, l)),
+  });
+
+export function projectMetadata(p: Project, locale: Locale) {
+  const title = tr(p.title, locale);
+  return pageMetadata(locale, {
+    title: `${title}${p.tag ? `: ${tr(p.tag, locale).toLowerCase()}` : ""} | HXNS, ${person.city}`,
+    description: tr(p.description ?? p.quote ?? p.title, locale),
+    routes: routesFor((l) => projectRoute(p, l)),
+    image: p.thumbnail ? { src: p.thumbnail, alt: p.alt ? tr(p.alt, locale) : title } : undefined,
+  });
 }
