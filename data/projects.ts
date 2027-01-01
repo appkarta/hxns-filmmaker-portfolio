@@ -34,6 +34,13 @@ export const projects: Project[] = [
     // Plays from YouTube: nothing to upload, and the views count there
     media: "youtube:bMa95F_nmc8",
     thumbnail: "/images/projects/horizontal/danni-navarro-17-12.webp",
+    making: [
+      { src: "/images/rodaje/camara.webp", clip: "/videos/rodaje/camara.mp4", alt: { es: "York Hans de espaldas grabando al artista con una luz a un lado, de noche", en: "York Hans from behind filming the artist with a light to one side, at night" } },
+      { src: "/images/rodaje/york.webp", clip: "/videos/rodaje/york.mp4", alt: { es: "York Hans con gorra clara durante la noche de rodaje", en: "York Hans in a light cap on the night of the shoot" } },
+      { src: "/images/rodaje/equipo.webp", clip: "/videos/rodaje/equipo.mp4", alt: { es: "York Hans grabando al artista rodeado de su grupo", en: "York Hans filming the artist surrounded by his crew" } },
+      { src: "/images/rodaje/ciudad.webp", clip: "/videos/rodaje/ciudad.mp4", alt: { es: "York Hans grabando al artista con las luces de la ciudad al fondo", en: "York Hans filming the artist with the city lights behind" } },
+      { src: "/images/rodaje/luz.webp", clip: "/videos/rodaje/luz.mp4", alt: { es: "El artista canta frente a la cámara junto a una luz de estudio", en: "The artist performs to camera next to a studio light" } },
+    ],
     published: "2026-12-17",
     year: "2026",
     aspect: "16:9",

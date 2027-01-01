@@ -104,11 +104,22 @@ export const site = {
     ],
   },
 
+  /** Behind the scenes. The clips are the `making` list of that project in data/projects.ts */
+  making: {
+    project: "danni-navarro-17-12",
+    title: { es: "En rodaje", en: "On set" },
+    text: {
+      es: "Yo con la cámara, el artista enfrente y su gente alrededor. Así grabamos «17/12», de Danni Navarro, en un solo plano.",
+      en: "Me on camera, the artist in front and his people around him. This is how we filmed “17/12” by Danni Navarro, in a single shot.",
+    },
+    cta: { es: "Ver el videoclip", en: "Watch the music video" },
+  },
+
   /** Two moving rows of stills from real work. `clip` is an optional silent loop of 2–3 s. */
   moments: {
     line: { es: "Cada fotograma tiene algo que decir.", en: "Every frame has something to say." },
     items: [
-      { src: "/images/home/axia-saludo.webp", focus: "70% 50%", alt: { es: "Paciente de Axia Odontología sonriendo en la consulta", en: "Axia Odontología patient smiling in the clinic" } },
+      { src: "/images/rodaje/equipo.webp", clip: "/videos/rodaje/equipo.mp4", focus: "50% 45%", alt: { es: "York Hans grabando un videoclip de noche", en: "York Hans filming a music video at night" } },
       { src: "/images/projects/events/en-vivo-haffit.webp", focus: "50% 36%", alt: { es: "Concierto de Haffit con luces verdes y naranjas", en: "Haffit concert with green and orange lights" } },
       { src: "/images/home/axia-paciente.webp", clip: "/videos/home/clip-2.mp4", focus: "50% 30%", alt: { es: "Paciente con gafas oscuras conversando durante la consulta", en: "Patient in dark glasses talking during the appointment" } },
       { src: "/images/projects/events/en-vivo-el-vega.webp", focus: "45% 50%", alt: { es: "El Vega en tarima entre chispas", en: "El Vega on stage among sparks" } },

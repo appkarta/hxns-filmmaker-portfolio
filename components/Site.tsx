@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Moments from "@/components/Moments";
+import Making from "@/components/Making";
 import Process from "@/components/Process";
 import Quote from "@/components/Quote";
 import Work from "@/components/Work";
@@ -30,6 +31,7 @@ export default function Site({ locale }: { locale: Locale }) {
         <Hero locale={locale} />
         <About locale={locale} />
         <Work locale={locale} />
+        <Making locale={locale} />
         <Moments locale={locale} />
         <Services locale={locale} />
         <Process locale={locale} />

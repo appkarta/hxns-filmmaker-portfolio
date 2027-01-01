@@ -34,6 +34,8 @@ export type Project = {
   galleryAlt?: Text[];
   /** Cover image (poster). Strongly recommended for videos */
   thumbnail?: string;
+  /** Behind the scenes: still + short silent loop. The first four also appear on the home page if site.making points here */
+  making?: { src: string; clip: string; alt: Text }[];
   /** Short muted loop (3–6 s) that plays on hover / when on screen */
   preview?: string;
   /** Defaults: 9:16 for vertical work, 16:9 for everything else */

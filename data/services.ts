@@ -11,7 +11,7 @@ export const services: Service[] = [
     slug: { es: "filmmaker-barranquilla", en: "filmmaker-barranquilla" },
     title: { es: "Filmmaking y videografía", en: "Filmmaking & videography" },
     short: { es: "Filmmaking", en: "Filmmaking" },
-    cover: { src: "/images/home/axia-doctor.webp", focus: "50% 20%" },
+    cover: { src: "/images/rodaje/camara.webp", focus: "50% 45%" },
     description: {
       es: "Rodaje para marcas, empresas y proyectos personales: encuadre, luz y movimiento al servicio de la historia.",
       en: "Shooting for brands, companies and personal projects: framing, light and movement in service of the story.",

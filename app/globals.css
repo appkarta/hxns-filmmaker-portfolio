@@ -301,6 +301,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .reel-bar .btn { flex: 1; }
 }
 
+/* ─── On set ──────────────────────────────────────────────── */
+.making { padding: clamp(40px, 5vw, 80px) var(--gutter) var(--sec); overflow: clip; }
+.making-text { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 60px; margin-bottom: clamp(28px, 3.6vw, 56px); }
+.making h2 { font-size: clamp(64px, 11vw, 190px); line-height: 1.04; }
+.making-text p { max-width: 42ch; margin-bottom: 20px; color: var(--soft); }
+.making ul { --p: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
+.making ul.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.making li { position: relative; aspect-ratio: 9 / 14; overflow: hidden; border-radius: 20px; background: var(--deep); transform: translateY(calc((1 - var(--p)) * var(--y, 60px))); }
+.making li:nth-child(2) { --y: 190px; }
+.making li:nth-child(3) { --y: 110px; }
+.making li:nth-child(4) { --y: 260px; }
+.making li img { object-fit: cover; }
+@media (max-width: 820px) {
+  .making ul, .making ul.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .making ul.is-five li:last-child { grid-column: 1 / -1; aspect-ratio: 1; }
+  .making h2 { font-size: 23vw; }
+}
+
 /* ─── Moments ─────────────────────────────────────────────── */
 .moments { padding-top: var(--sec); overflow: clip; }
 .big { max-width: 15ch; margin: 0 auto clamp(44px, 5vw, 80px); padding: 0 var(--gutter); font-family: var(--display); font-size: clamp(54px, 9vw, 160px); line-height: 1.1; text-align: center; text-transform: uppercase; text-wrap: balance; }
@@ -308,8 +326,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .marquee ul { display: flex; gap: clamp(10px, 1.2vw, 18px); width: max-content; }
 .marquee li { position: relative; width: clamp(150px, 17vw, 270px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: #d6dbe5; }
 .marquee img { object-fit: cover; }
-.marquee video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
-.marquee video.is-on { opacity: 1; }
+.loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
+.loop.is-on { opacity: 1; }
 
 /* ─── Services: panels ────────────────────────────────────── */
 .panels { display: flex; gap: 10px; height: clamp(430px, 44vw, 660px); }
