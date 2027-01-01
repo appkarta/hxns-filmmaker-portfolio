@@ -52,6 +52,9 @@ export type Service = {
   /** Last part of the page address in each language. Changing it breaks links already indexed by Google. */
   slug: L;
   title: L;
+  /** One or two words, for the panels of the home page */
+  short: L;
+  cover: { src: string; focus: string };
   /** One sentence for the list on the home page */
   description: L;
   /** Title and summary shown in Google */

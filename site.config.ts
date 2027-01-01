@@ -38,18 +38,15 @@ export const site = {
   hero: {
     /** The one H1 of the home page */
     h1: { es: "Filmmaker y editor de video en Barranquilla", en: "Filmmaker and video editor in Barranquilla" },
-    headline: { es: ["Cada fotograma", "tiene algo que decir."], en: ["Every frame has", "something to say."] },
     primaryCta: { es: "Cuéntame tu proyecto", en: "Tell me about your project" },
     secondaryCta: { es: "Ver mi trabajo", en: "See my work" },
-    /** Full-screen photos. The first one loads first. focus = the part of the photo that must stay visible. */
-    slides: [
-      { src: "/images/projects/events/en-vivo-el-vega.webp", focus: "50% 60%", label: { es: "El Vega, en vivo", en: "El Vega, live" } },
-      { src: "/images/projects/events/en-vivo-haffit.webp", focus: "50% 36%", label: { es: "Haffit, en vivo", en: "Haffit, live" } },
-      { src: "/images/projects/events/dj-en-cabina.webp", focus: "50% 30%", label: { es: "DJ en cabina", en: "DJ in the booth" } },
-      { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 42%", label: { es: "El Vega, en vivo", en: "El Vega, live" } },
-    ],
-    /** Seconds each photo stays on screen */
-    slideSeconds: 6,
+    /** Background of the hero and of the proposal section */
+    sky: "/images/home/sky.webp",
+    /** Portrait without background (transparent image) */
+    portrait: {
+      src: "/images/home/york-hans.webp",
+      alt: { es: "York Hans, filmmaker en Barranquilla, con gafas de sol oscuras", en: "York Hans, filmmaker in Barranquilla, in dark sunglasses" },
+    },
   },
 
   /** Availability badge (hero, mobile menu and contact). Set `open: false` to hide it. */
@@ -59,6 +56,18 @@ export const site = {
   },
 
   about: {
+    /** Lines that appear one by one after the hero */
+    roles: [
+      { es: "Filmmaker", en: "Filmmaker" },
+      { es: "Editor de video", en: "Video editor" },
+      { es: "Fotógrafo", en: "Photographer" },
+    ],
+    /** Photo that opens to the full screen behind "Sobre mí" */
+    scene: {
+      src: "/images/projects/events/en-vivo-el-vega.webp",
+      focus: "60% 60%",
+      alt: { es: "Concierto de El Vega visto desde el público, entre dos columnas de chispas", en: "El Vega concert seen from the crowd, between two columns of sparks" },
+    },
     photos: [
       {
         src: "/images/about/york-hans-02.webp",
@@ -95,13 +104,40 @@ export const site = {
     ],
   },
 
+  /** Two moving rows of stills from real work. `clip` is an optional silent loop of 2–3 s. */
+  moments: {
+    line: { es: "Cada fotograma tiene algo que decir.", en: "Every frame has something to say." },
+    items: [
+      { src: "/images/home/axia-saludo.webp", focus: "70% 50%", alt: { es: "Paciente de Axia Odontología sonriendo en la consulta", en: "Axia Odontología patient smiling in the clinic" } },
+      { src: "/images/projects/events/en-vivo-haffit.webp", focus: "50% 36%", alt: { es: "Concierto de Haffit con luces verdes y naranjas", en: "Haffit concert with green and orange lights" } },
+      { src: "/images/home/axia-paciente.webp", clip: "/videos/home/clip-2.mp4", focus: "50% 30%", alt: { es: "Paciente con gafas oscuras conversando durante la consulta", en: "Patient in dark glasses talking during the appointment" } },
+      { src: "/images/projects/events/en-vivo-el-vega.webp", focus: "45% 50%", alt: { es: "El Vega en tarima entre chispas", en: "El Vega on stage among sparks" } },
+      { src: "/images/home/axia-detalle.webp", focus: "50% 30%", alt: { es: "Odontólogo de perfil con tapabocas negro", en: "Dentist in profile with a black mask" } },
+      { src: "/images/projects/events/dj-en-cabina.webp", focus: "50% 30%", alt: { es: "DJ mezclando bajo luces de colores", en: "DJ mixing under colored lights" } },
+      { src: "/images/home/axia-doctor.webp", clip: "/videos/home/clip-1.mp4", focus: "40% 30%", alt: { es: "Odontólogo con bata azul y lupas", en: "Dentist in a blue gown and loupes" } },
+      { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 50%", alt: { es: "El Vega cantando entre humo y luces moradas", en: "El Vega singing among smoke and purple lights" } },
+      { src: "/images/home/axia-equipo.webp", focus: "50% 40%", alt: { es: "Paciente y odontólogo frente al logo de Axia", en: "Patient and dentist in front of the Axia logo" } },
+      { src: "/images/home/axia-risa.webp", clip: "/videos/home/clip-3.mp4", focus: "50% 20%", alt: { es: "Paciente riendo en la silla de la consulta", en: "Patient laughing in the dentist chair" } },
+    ] as { src: string; clip?: string; focus: string; alt: { es: string; en: string } }[],
+  },
+
+  /** The two words around the window that opens before the proposal section, and the photos that flash in it */
+  quote: {
+    words: { es: ["Tu video", "a tu medida"], en: ["Your video", "your way"] },
+    photos: [
+      { src: "/images/projects/events/dj-en-cabina.webp", focus: "50% 30%" },
+      { src: "/images/home/axia-risa.webp", focus: "50% 15%" },
+      { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 62%" },
+    ],
+  },
+
   servicesLead: {
     es: "Desde Barranquilla hago video para marcas, empresas y proyectos personales: del rodaje a la edición final, pensado para el lugar donde se va a ver.",
     en: "From Barranquilla I make video for brands, companies and personal projects — from the shoot to the final edit, made for wherever it will be seen.",
   },
 
   contact: {
-    headline: { es: ["Creemos algo", "que valga la pena ver."], en: ["Let's create something", "worth watching."] },
+    headline: { es: ["¿Hablamos de tu", "próximo video?"], en: ["Shall we talk about", "your next video?"] },
     text: {
       es: "¿Tienes una idea, una historia o un proyecto en mente? Hablemos.",
       en: "Have an idea, a story or a project in mind? Let's talk.",

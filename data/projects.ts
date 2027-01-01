@@ -21,6 +21,28 @@ import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    id: "danni-navarro-17-12",
+    title: "17/12, Danni Navarro",
+    category: "horizontal",
+    tag: { es: "Videoclip one shot", en: "One-shot music video" },
+    role: { es: "Realización y producción", en: "Direction and production" },
+    description: {
+      es: "Videoclip de «17/12», de Danni Navarro, grabado en un solo plano. Publicado en el canal de La Sociedad Anónima.",
+      en: "Music video for “17/12” by Danni Navarro, filmed in a single shot. Released on La Sociedad Anónima's channel.",
+    },
+    mediaType: "video",
+    // Plays from YouTube: nothing to upload, and the views count there
+    media: "youtube:bMa95F_nmc8",
+    thumbnail: "/images/projects/horizontal/danni-navarro-17-12.webp",
+    published: "2026-12-17",
+    year: "2026",
+    aspect: "16:9",
+    alt: {
+      es: "Mano tatuada con el número 12-25 en una calle de noche, fotograma del videoclip 17/12",
+      en: "Hand tattooed with the number 12-25 on a street at night, still from the 17/12 music video",
+    },
+  },
+  {
     id: "axia-odontologia",
     title: "Axia Odontología",
     category: "brands",

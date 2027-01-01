@@ -9,7 +9,9 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
  * All scroll-driven motion, switched on with data attributes:
  *   data-r=""        rises into place           data-r="frame"  opens like a shutter
  *   data-words       words light up             data-parallax   the image drifts inside its frame
- *   data-strip       the band runs with scroll  data-grow       the panel widens to the full screen
+ *   data-strip       the row runs with scroll   data-grow       the panel widens to the full screen
+ *   data-scene       --p goes 0 → 1 as the section passes; CSS does the rest (data-open: .is-open from that point)
+ *   data-fill        --p goes 0 → 1 as the block enters (the steps light up)
  *   data-near        gets .is-near in the middle of the screen (touch)
  * Without JavaScript, or with reduced motion, everything is simply visible.
  */
@@ -55,6 +57,8 @@ export default function Motion() {
     const parallax = all("[data-parallax]").map((el) => ({ el, img: el.querySelector<HTMLElement>("img") }));
     const strips = all("[data-strip]").map((el) => ({ el, row: el.firstElementChild as HTMLElement }));
     const grows = all("[data-grow]");
+    const scenes = all("[data-scene]");
+    const fills = all("[data-fill]");
 
     let raf = 0;
     const paint = () => {
@@ -72,7 +76,18 @@ export default function Motion() {
       });
       strips.forEach(({ el, row }) => {
         const r = el.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) row.style.transform = `translateX(${-(vh - r.top) * 0.42}px)`;
+        if (r.top < vh && r.bottom > 0) row.style.transform = `translateX(${el.dataset.strip === "-1" ? (vh - r.top) * 0.42 - 700 : -(vh - r.top) * 0.42}px)`;
+      });
+      scenes.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top > vh || r.bottom < -vh) return;
+        const p = clamp(-r.top / (r.height - vh > 1 ? r.height - vh : vh));
+        el.style.setProperty("--p", p.toFixed(4));
+        if (el.dataset.open) el.classList.toggle("is-open", p >= Number(el.dataset.open));
+      });
+      fills.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) el.style.setProperty("--p", clamp((vh * 0.85 - r.top) / (vh * 0.3 + r.height * 0.6)).toFixed(3));
       });
       grows.forEach((el) => {
         const p = clamp((vh - el.getBoundingClientRect().top) / (vh * 0.75));

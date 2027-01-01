@@ -56,7 +56,7 @@ export default function ProjectPage({ project, locale }: { project: Project; loc
           )}
           {(media.kind === "youtube" || media.kind === "vimeo") && (
             <div className="embed">
-              <EmbedPlayer source={{ type: media.kind, id: media.id }} title={title} locale={locale} />
+              <EmbedPlayer source={{ type: media.kind, id: media.id }} title={title} locale={locale} poster={project.thumbnail && asset(project.thumbnail)} />
             </div>
           )}
           {media.kind === "images" &&

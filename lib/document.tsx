@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Anton, Geist } from "next/font/google";
 import { person, site } from "@/site.config";
 import { hrefLang, htmlLang, localeRoute, locales, ogLocale, tr, type Locale } from "./i18n";
 import { projectRoute, routesFor, serviceRoute } from "./routes";
@@ -7,7 +7,9 @@ import type { Project, Service } from "./types";
 import "@/app/globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-export const fontClasses = geist.variable;
+/** Tall, heavy capitals for titles */
+const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"], display: "swap" });
+export const fontClasses = `${geist.variable} ${anton.variable}`;
 
 /**
  * Content-Security-Policy for the static site (GitHub Pages can't send headers, so it's a <meta>).
