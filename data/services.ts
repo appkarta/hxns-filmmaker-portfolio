@@ -10,6 +10,8 @@ export const services: Service[] = [
     id: "filmmaker",
     slug: { es: "filmmaker-barranquilla", en: "filmmaker-barranquilla" },
     title: { es: "Filmmaking y videografía", en: "Filmmaking & videography" },
+    short: { es: "Filmmaking", en: "Filmmaking" },
+    cover: { src: "/images/rodaje/camara.webp", focus: "50% 45%" },
     description: {
       es: "Rodaje para marcas, empresas y proyectos personales: encuadre, luz y movimiento al servicio de la historia.",
       en: "Shooting for brands, companies and personal projects: framing, light and movement in service of the story.",
@@ -35,7 +37,7 @@ export const services: Service[] = [
       { q: { es: "¿Qué hace un filmmaker y en qué se diferencia de un videógrafo?", en: "What's the difference between a filmmaker and a videographer?" }, a: { es: "El videógrafo registra lo que pasa. El filmmaker, además, piensa la historia: qué se cuenta, cómo se ilumina, cómo se mueve la cámara y cómo se edita. En la práctica, muchas personas buscan lo mismo con las dos palabras.", en: "A videographer records what happens. A filmmaker also shapes the story: what is told, how it is lit, how the camera moves and how it is edited. In practice, many people use both words for the same service." } },
       { q: { es: "¿Puedo escribirte si todavía no tengo clara la idea?", en: "Can I write if my idea isn't clear yet?" }, a: { es: "Sí. Con saber qué quieres lograr y dónde se va a publicar ya podemos empezar a darle forma.", en: "Yes. Knowing what you want to achieve and where it will be published is enough to start shaping it." } },
     ],
-    projects: ["axia-odontologia", "en-vivo"],
+    projects: ["danni-navarro-17-12", "axia-odontologia", "en-vivo"],
     categories: ["horizontal"],
     formType: 5,
   },
@@ -43,6 +45,8 @@ export const services: Service[] = [
     id: "edicion",
     slug: { es: "edicion-de-video", en: "video-editing" },
     title: { es: "Edición de video y postproducción", en: "Video editing & post-production" },
+    short: { es: "Edición", en: "Editing" },
+    cover: { src: "/images/home/edicion.webp", focus: "50% 50%" },
     description: {
       es: "Estructura, ritmo, sonido y color. Del material en bruto a una pieza que se sostiene de principio a fin.",
       en: "Structure, pacing, sound and color. From raw footage to a piece that holds from start to finish.",
@@ -76,6 +80,8 @@ export const services: Service[] = [
     id: "reels",
     slug: { es: "reels-y-contenido-para-redes", en: "reels-social-media-content" },
     title: { es: "Reels y contenido para redes", en: "Reels & social media content" },
+    short: { es: "Reels", en: "Reels" },
+    cover: { src: "/images/home/axia-risa.webp", focus: "50% 12%" },
     description: {
       es: "Videos verticales para Instagram, TikTok y Shorts, hechos para marcas y negocios que quieren comunicar con su propio estilo.",
       en: "Vertical videos for Instagram, TikTok and Shorts, made for brands and businesses that want to speak in their own style.",
@@ -109,6 +115,8 @@ export const services: Service[] = [
     id: "empresas",
     slug: { es: "videos-para-empresas", en: "corporate-brand-videos" },
     title: { es: "Videos para empresas y marcas", en: "Videos for companies & brands" },
+    short: { es: "Empresas", en: "Companies" },
+    cover: { src: "/images/home/axia-equipo.webp", focus: "50% 30%" },
     description: {
       es: "Contenido de marca, videos comerciales y corporativos que presentan un negocio con claridad y personalidad.",
       en: "Brand content, commercial and corporate videos that present a business with clarity and personality.",
@@ -142,6 +150,8 @@ export const services: Service[] = [
     id: "fotografia",
     slug: { es: "fotografia-de-eventos-y-conciertos", en: "event-concert-photography" },
     title: { es: "Fotografía", en: "Photography" },
+    short: { es: "Fotografía", en: "Photography" },
+    cover: { src: "/images/projects/events/danni-navarro-luz.webp", focus: "55% 32%" },
     description: {
       es: "Retrato y fotografía para contenido visual de marcas, artistas y proyectos.",
       en: "Portrait and photography for the visual content of brands, artists and projects.",
@@ -167,7 +177,7 @@ export const services: Service[] = [
       { q: { es: "¿Con cuánta anticipación debo reservar?", en: "How far in advance should I book?" }, a: { es: "Apenas tengas la fecha. Escríbeme con el día, el lugar y el horario y te confirmo disponibilidad.", en: "As soon as you have the date. Write to me with the day, place and schedule and I'll confirm availability." } },
       { q: { es: "¿Haces sesiones de fotos para artistas?", en: "Do you do photo sessions for artists?" }, a: { es: "Sí, tanto en tarima como en retrato. Cuéntame para qué son las fotos y buscamos el estilo.", en: "Yes, both on stage and as portraits. Tell me what the photos are for and we'll find the style." } },
     ],
-    projects: ["en-vivo", "dj-en-cabina"],
+    projects: ["danni-navarro-fotos", "en-vivo", "dj-en-cabina"],
     categories: ["events"],
     formType: 4,
   },

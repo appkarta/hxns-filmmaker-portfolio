@@ -24,7 +24,9 @@ export default function Contact({ locale, formType }: { locale: Locale; formType
       <section id="contact" className="contact" aria-labelledby="contact-title">
         <div>
           <h2 id="contact-title" data-r="">
-            {tr(contact.headline, locale).join(" ")}
+            {tr(contact.headline, locale).map((l) => (
+              <span key={l}>{l} </span>
+            ))}
           </h2>
           <p className="contact-text">
             {tr(contact.text, locale)}
@@ -50,6 +52,9 @@ export default function Contact({ locale, formType }: { locale: Locale; formType
         <ContactForm locale={locale} initialType={formType} />
       </section>
       <footer className="foot">
+        <p className="foot-logo" aria-hidden="true">
+          HXNS
+        </p>
         <nav aria-label={t.footerNav}>
           {services.map((s) => (
             <a key={s.id} href={withBase(serviceRoute(s, locale))}>

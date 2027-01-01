@@ -1,82 +1,66 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { site } from "@/site.config";
+import { ArrowUpRight } from "lucide-react";
+import { person, site } from "@/site.config";
 import { asset } from "@/lib/asset";
 import { prefersReducedMotion } from "@/lib/scroll";
 import { tr, ui, type Locale } from "@/lib/i18n";
-import Sparks from "./Sparks";
 
+/** Portrait over the sky. Both layers move at different speeds with the pointer and the scroll. */
 export default function Hero({ locale }: { locale: Locale }) {
-  const t = ui[locale];
   const { hero } = site;
-  // was = the photo being covered (null until the first change, so the first photo paints at once)
-  const [{ cur, was }, setSlide] = useState<{ cur: number; was: number | null }>({ cur: 0, was: null });
-  const [paused, setPaused] = useState(false);
-  const [ready, setReady] = useState(false);
-  const show = (i: number) => setSlide((s) => (s.cur === i ? s : { cur: i, was: s.cur }));
+  const ref = useRef<HTMLElement>(null);
 
-  // The other photos load once the page has finished with the important things
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      setReady(true);
-      if (prefersReducedMotion()) setPaused(true);
-    }, 1800);
-    return () => window.clearTimeout(id);
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
+    let raf = 0;
+    const to = { x: 0, y: 0 };
+    const at = { x: 0, y: 0 };
+    const tick = () => {
+      at.x += (to.x - at.x) * 0.07;
+      at.y += (to.y - at.y) * 0.07;
+      el.style.setProperty("--mx", at.x.toFixed(4));
+      el.style.setProperty("--my", at.y.toFixed(4));
+      raf = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) > 0.002 ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      to.x = (e.clientX - r.left) / r.width - 0.5;
+      to.y = (e.clientY - r.top) / r.height - 0.5;
+      raf ||= requestAnimationFrame(tick);
+    };
+    el.addEventListener("pointermove", move);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+    };
   }, []);
 
-  useEffect(() => {
-    if (paused || !ready) return;
-    const id = window.setTimeout(() => {
-      if (!document.hidden) setSlide((s) => ({ cur: (s.cur + 1) % hero.slides.length, was: s.cur }));
-    }, hero.slideSeconds * 1000);
-    return () => window.clearTimeout(id);
-  }, [cur, paused, ready, hero.slideSeconds, hero.slides.length]);
-
   return (
-    <section id="top" className="hero" aria-label={t.heroLabel}>
-      <div className="hero-photos" aria-hidden="true">
-        {hero.slides.map((s, i) =>
-          i === 0 || ready ? (
-            <div key={s.src} className={`${i === cur ? "is-on" : i === was ? "is-was" : ""} ${was === null ? "is-first" : ""}`}>
-              <Image src={asset(s.src)} alt="" fill sizes="100vw" style={{ objectPosition: s.focus }} preload={i === 0} fetchPriority={i === 0 ? "high" : "low"} />
-            </div>
-          ) : null,
-        )}
-        {was !== null && <span key={`${was}-${cur}`} className="hero-wipe" />}
+    <section ref={ref} id="top" className="hero" data-scene="" aria-label={ui[locale].heroLabel}>
+      <div className="hero-sky">
+        <Image src={asset(hero.sky)} alt="" fill sizes="100vw" preload fetchPriority="high" />
       </div>
-      <Sparks />
+      <div className="hero-man">
+        <Image src={asset(hero.portrait.src)} alt={tr(hero.portrait.alt, locale)} width={1086} height={1448} sizes="(max-width: 640px) 120vw, 75vh" preload fetchPriority="high" />
+      </div>
       <div className="hero-body">
-        <div>
-          <p className="hero-line">
-            {tr(hero.headline, locale).map((line) => (
-              <span key={line}>
-                <i>{line} </i>
-              </span>
-            ))}
-          </p>
-          <h1>{tr(hero.h1, locale)}</h1>
-          <div className="ctas">
-            <a href="#contact" className="btn btn--blue">
-              {tr(hero.primaryCta, locale)} <ArrowUpRight aria-hidden="true" />
-            </a>
-            <a href="#work" className="btn">
-              {tr(hero.secondaryCta, locale)}
-            </a>
-          </div>
-        </div>
-        <div className="hero-nav">
-          <span>{tr(hero.slides[cur].label, locale)}</span>
-          <div style={{ "--s": `${hero.slideSeconds}s` } as React.CSSProperties} className={paused || !ready ? "is-paused" : ""}>
-            {hero.slides.map((s, i) => (
-              <button key={s.src} type="button" aria-label={t.photo(i + 1, tr(s.label, locale))} aria-current={i === cur} onClick={() => { setReady(true); show(i); }} />
-            ))}
-            <button type="button" className="hero-pause" aria-label={paused ? t.playSlides : t.pauseSlides} onClick={() => setPaused((p) => !p)}>
-              {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-            </button>
-          </div>
+        <h1>
+          <span className="hero-name">
+            <i>{person.name}</i>
+          </span>{" "}
+          <span className="hero-role">{tr(hero.h1, locale)}</span>
+        </h1>
+        <div className="ctas">
+          <a href="#contact" className="btn btn--blue">
+            {tr(hero.primaryCta, locale)} <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href="#work" className="btn">
+            {tr(hero.secondaryCta, locale)}
+          </a>
         </div>
       </div>
     </section>

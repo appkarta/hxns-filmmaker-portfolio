@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
 import { site } from "@/site.config";
+import { asset } from "@/lib/asset";
 import { serviceRoute, withBase } from "@/lib/routes";
 import { tr, ui, type Locale } from "@/lib/i18n";
 import type { Service } from "@/lib/types";
+import ServicePanels from "./ServicePanels";
 
 export function ServiceList({ list, locale }: { list: Service[]; locale: Locale }) {
   return (
@@ -21,10 +23,11 @@ export function ServiceList({ list, locale }: { list: Service[]; locale: Locale 
   );
 }
 
+/** Panels side by side: the one you point at (or tap) opens. */
 export default function Services({ locale }: { locale: Locale }) {
   const t = ui[locale];
   return (
-    <section id="services" className="sec" aria-labelledby="services-title">
+    <section id="services" className="light sec" aria-labelledby="services-title">
       <div className="top">
         <h2 id="services-title" data-r="">
           {t.servicesTitle}
@@ -33,7 +36,19 @@ export default function Services({ locale }: { locale: Locale }) {
           {tr(site.servicesLead, locale)}
         </p>
       </div>
-      <ServiceList list={services} locale={locale} />
+      <ServicePanels
+        seeLabel={t.seeService}
+        panels={services.map((s) => ({
+          id: s.id,
+          title: tr(s.title, locale),
+          short: tr(s.short, locale),
+          text: tr(s.description, locale),
+          points: s.includes.map((i) => tr(i.title, locale)),
+          href: withBase(serviceRoute(s, locale)),
+          image: asset(s.cover.src),
+          focus: s.cover.focus,
+        }))}
+      />
     </section>
   );
 }

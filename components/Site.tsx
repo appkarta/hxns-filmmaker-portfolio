@@ -1,6 +1,9 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Strip from "@/components/Strip";
+import Moments from "@/components/Moments";
+import Making from "@/components/Making";
+import Process from "@/components/Process";
+import Quote from "@/components/Quote";
 import Work from "@/components/Work";
 import About from "@/components/About";
 import Services from "@/components/Services";
@@ -26,10 +29,13 @@ export default function Site({ locale }: { locale: Locale }) {
       <Header locale={locale} alternate={homeHref(locale === "es" ? "en" : "es")} />
       <main id="main">
         <Hero locale={locale} />
-        <Strip locale={locale} />
-        <Work locale={locale} />
         <About locale={locale} />
+        <Work locale={locale} />
+        <Making locale={locale} />
+        <Moments locale={locale} />
         <Services locale={locale} />
+        <Process locale={locale} />
+        <Quote locale={locale} />
         <Contact locale={locale} />
       </main>
       <CtaBar locale={locale} />

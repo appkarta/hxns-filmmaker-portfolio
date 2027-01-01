@@ -10,7 +10,7 @@
 
 | Página | Contenido |
 | --- | --- |
-| **Inicio** (`/`, `/en/`) | Portada con fotos a pantalla completa y CTA «Cuéntame tu proyecto», Trabajo con filtros, Sobre mí, servicios y contacto |
+| **Inicio** (`/`, `/en/`) | Portada con retrato sobre cielo, escena «Sobre mí» que se abre con el scroll, carrusel de trabajo, tira de fotogramas, servicios, proceso, propuesta a medida y contacto |
 | **Un servicio por página** (`/servicios/<slug>/`, `/en/services/<slug>/`) | Qué incluye, trabajo relacionado, cómo trabajamos, preguntas frecuentes y formulario |
 | **Un proyecto por página** (`/trabajo/<id>/`, `/en/work/<id>/`) | Video o fotos, descripción y enlace al servicio. Se crean solas al añadir un proyecto |
 
@@ -104,6 +104,13 @@ Nada pesado se descarga al abrir la página: la portada carga una sola foto WebP
 ## Idiomas
 
 Español en `/` (idioma principal, pensado para clientes en Barranquilla) e inglés en `/en/`. El selector ES / EN conserva la sección o el proyecto abierto y recuerda la elección. La antigua dirección `/es/` redirige a `/`.
+
+## Imágenes y efectos de la portada
+
+- Las imágenes de la página de inicio están en `public/images/home/` y se eligen en `site.config.ts` (`hero`, `about.scene`, `moments`, `quote`). `york-hans.webp` es el retrato sin fondo; `sky.webp` es un fondo generado con IA: úsalo solo como ambiente, nunca como trabajo propio.
+- Un video de YouTube se agrega en `data/projects.ts` con `media: "youtube:<ID>"` y una portada en `thumbnail`.
+- **En rodaje**: los clips detrás de cámaras son la lista `making` de un proyecto (`public/videos/rodaje/`, 480 px de ancho, sin sonido, 3–4 s). `site.making.project` decide cuál sale en el inicio.
+- `components/Motion.tsx` mide el scroll y el CSS anima: cada escena usa `--p` de 0 a 1. Con «reducir movimiento» o sin JavaScript todo queda visible y quieto.
 
 ## SEO
 

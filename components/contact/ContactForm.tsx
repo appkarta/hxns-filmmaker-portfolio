@@ -35,6 +35,16 @@ export default function ContactForm({ locale, initialType = 0 }: { locale: Local
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const openedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
+
+  // "Ask for a proposal" on the home page chooses the service here
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const type = formRef.current?.elements.namedItem("type");
+      if (type instanceof HTMLSelectElement) type.selectedIndex = (e as CustomEvent<number>).detail;
+    };
+    window.addEventListener("hxns:service", pick);
+    return () => window.removeEventListener("hxns:service", pick);
+  }, []);
   const captchaEl = useRef<HTMLDivElement>(null);
   const captchaId = useRef<string | null>(null);
   const captchaToken = useRef("");

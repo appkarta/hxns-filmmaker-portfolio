@@ -1,3 +1,4 @@
+import { site } from "@/site.config";
 import { ArrowUpRight } from "lucide-react";
 import { asset, ratio } from "@/lib/asset";
 import { aspectOf, orderedProjects, parseMedia } from "@/lib/projects";
@@ -5,6 +6,8 @@ import { projectRoute, serviceForProject, serviceRoute, withBase } from "@/lib/r
 import { projectGraph } from "@/lib/schema";
 import { tr, ui, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/types";
+import Image from "next/image";
+import Loop from "./Loop";
 import EmbedPlayer from "./player/EmbedPlayer";
 import InnerPage, { Crumbs } from "./InnerPage";
 
@@ -56,7 +59,7 @@ export default function ProjectPage({ project, locale }: { project: Project; loc
           )}
           {(media.kind === "youtube" || media.kind === "vimeo") && (
             <div className="embed">
-              <EmbedPlayer source={{ type: media.kind, id: media.id }} title={title} locale={locale} />
+              <EmbedPlayer source={{ type: media.kind, id: media.id }} title={title} locale={locale} poster={project.thumbnail && asset(project.thumbnail)} />
             </div>
           )}
           {media.kind === "images" &&
@@ -67,6 +70,21 @@ export default function ProjectPage({ project, locale }: { project: Project; loc
             ))}
         </div>
       </article>
+      {project.making && (
+        <section className="making" aria-labelledby="making-title">
+          <div className="making-text">
+            <h2 id="making-title">{tr(site.making.title, locale)}</h2>
+          </div>
+          <ul className="is-five">
+            {project.making.map((m) => (
+              <li key={m.src}>
+                <Image src={asset(m.src)} alt={tr(m.alt, locale)} fill sizes="(max-width: 820px) 48vw, 20vw" />
+                <Loop src={asset(m.clip)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <a className="next" href={withBase(projectRoute(next, locale))}>
         <span>{t.nextProject}</span>
         {tr(next.title, locale)} <ArrowUpRight aria-hidden="true" />
