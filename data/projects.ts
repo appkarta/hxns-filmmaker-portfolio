@@ -80,6 +80,30 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "danni-navarro-fotos",
+    title: { es: "Danni Navarro y su gente", en: "Danni Navarro and crew" },
+    category: "events",
+    tag: { es: "Fotografía de artista", en: "Artist photography" },
+    year: "2026",
+    description: {
+      es: "Fotos de la noche en que grabamos el videoclip «17/12»: el artista junto a la luz del rodaje y su grupo, a color y en blanco y negro.",
+      en: "Photos from the night we filmed the “17/12” music video: the artist next to the set light and his crew, in color and in black and white.",
+    },
+    mediaType: "image",
+    media: "/images/projects/events/danni-navarro-luz.webp",
+    thumbnail: "/images/projects/events/danni-navarro-luz.webp",
+    gallery: ["/images/projects/events/danni-navarro-grupo.webp", "/images/projects/events/danni-navarro-grupo-byn.webp"],
+    aspect: "4:5",
+    alt: {
+      es: "Danni Navarro se acomoda una pañoleta sobre la cabeza, de noche, con un tubo de luz blanca detrás",
+      en: "Danni Navarro adjusting a bandana over his head at night, with a white light tube behind him",
+    },
+    galleryAlt: [
+      { es: "Danni Navarro con cinco amigos vestidos de negro mirando a la cámara, de noche y con flash", en: "Danni Navarro and five friends dressed in black looking at the camera, at night with flash" },
+      { es: "Retrato de grupo en blanco y negro: Danni Navarro al centro con la mano tatuada hacia la cámara", en: "Black-and-white group portrait: Danni Navarro in the middle, tattooed hand towards the camera" },
+    ],
+  },
+  {
     id: "dj-en-cabina",
     title: { es: "DJ en cabina", en: "DJ in the booth" },
     category: "events",

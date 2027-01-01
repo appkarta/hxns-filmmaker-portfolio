@@ -123,11 +123,11 @@ export const site = {
       { src: "/images/projects/events/en-vivo-haffit.webp", focus: "50% 36%", alt: { es: "Concierto de Haffit con luces verdes y naranjas", en: "Haffit concert with green and orange lights" } },
       { src: "/images/home/axia-paciente.webp", clip: "/videos/home/clip-2.mp4", focus: "50% 30%", alt: { es: "Paciente con gafas oscuras conversando durante la consulta", en: "Patient in dark glasses talking during the appointment" } },
       { src: "/images/projects/events/en-vivo-el-vega.webp", focus: "45% 50%", alt: { es: "El Vega en tarima entre chispas", en: "El Vega on stage among sparks" } },
-      { src: "/images/home/axia-detalle.webp", focus: "50% 30%", alt: { es: "Odontólogo de perfil con tapabocas negro", en: "Dentist in profile with a black mask" } },
+      { src: "/images/projects/events/danni-navarro-luz.webp", focus: "60% 35%", alt: { es: "Danni Navarro acomodándose una pañoleta junto a una luz", en: "Danni Navarro adjusting a bandana next to a light" } },
       { src: "/images/projects/events/dj-en-cabina.webp", focus: "50% 30%", alt: { es: "DJ mezclando bajo luces de colores", en: "DJ mixing under colored lights" } },
       { src: "/images/home/axia-doctor.webp", clip: "/videos/home/clip-1.mp4", focus: "40% 30%", alt: { es: "Odontólogo con bata azul y lupas", en: "Dentist in a blue gown and loupes" } },
       { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 50%", alt: { es: "El Vega cantando entre humo y luces moradas", en: "El Vega singing among smoke and purple lights" } },
-      { src: "/images/home/axia-equipo.webp", focus: "50% 40%", alt: { es: "Paciente y odontólogo frente al logo de Axia", en: "Patient and dentist in front of the Axia logo" } },
+      { src: "/images/projects/events/danni-navarro-grupo-byn.webp", focus: "47% 50%", alt: { es: "Danni Navarro y su grupo en blanco y negro", en: "Danni Navarro and his crew in black and white" } },
       { src: "/images/home/axia-risa.webp", clip: "/videos/home/clip-3.mp4", focus: "50% 20%", alt: { es: "Paciente riendo en la silla de la consulta", en: "Patient laughing in the dentist chair" } },
     ] as { src: string; clip?: string; focus: string; alt: { es: string; en: string } }[],
   },
@@ -138,7 +138,7 @@ export const site = {
     photos: [
       { src: "/images/projects/events/dj-en-cabina.webp", focus: "50% 30%" },
       { src: "/images/home/axia-risa.webp", focus: "50% 15%" },
-      { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 62%" },
+      { src: "/images/projects/events/danni-navarro-luz.webp", focus: "60% 35%" },
     ],
   },
 

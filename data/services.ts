@@ -151,7 +151,7 @@ export const services: Service[] = [
     slug: { es: "fotografia-de-eventos-y-conciertos", en: "event-concert-photography" },
     title: { es: "Fotografía", en: "Photography" },
     short: { es: "Fotografía", en: "Photography" },
-    cover: { src: "/images/projects/events/en-vivo-el-vega-02.webp", focus: "50% 55%" },
+    cover: { src: "/images/projects/events/danni-navarro-luz.webp", focus: "55% 32%" },
     description: {
       es: "Retrato y fotografía para contenido visual de marcas, artistas y proyectos.",
       en: "Portrait and photography for the visual content of brands, artists and projects.",
@@ -177,7 +177,7 @@ export const services: Service[] = [
       { q: { es: "¿Con cuánta anticipación debo reservar?", en: "How far in advance should I book?" }, a: { es: "Apenas tengas la fecha. Escríbeme con el día, el lugar y el horario y te confirmo disponibilidad.", en: "As soon as you have the date. Write to me with the day, place and schedule and I'll confirm availability." } },
       { q: { es: "¿Haces sesiones de fotos para artistas?", en: "Do you do photo sessions for artists?" }, a: { es: "Sí, tanto en tarima como en retrato. Cuéntame para qué son las fotos y buscamos el estilo.", en: "Yes, both on stage and as portraits. Tell me what the photos are for and we'll find the style." } },
     ],
-    projects: ["en-vivo", "dj-en-cabina"],
+    projects: ["danni-navarro-fotos", "en-vivo", "dj-en-cabina"],
     categories: ["events"],
     formType: 4,
   },

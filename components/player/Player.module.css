@@ -13,7 +13,7 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(90% 70% at 50% 100%, #0c1f7a, #04060a 75%);
+  background: radial-gradient(90% 70% at 50% 100%, #091860, #04060a 75%);
 }
 
 .bar {
